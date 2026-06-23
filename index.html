@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Up Store</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+}
+
+/* HERO */
+.hero{
+  padding:40px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#111a2e,#1b2a44);
+}
+
+.hero h1{
+  margin:0;
+  font-size:26px;
+}
+
+.hero p{
+  color:#94a3b8;
+  margin-top:8px;
+}
+
+/* PROMO BAR */
+.promo{
+  margin:15px;
+  padding:15px;
+  border-radius:12px;
+  background:#1b2a44;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* SECTION TITLE */
+.section{
+  padding:10px 15px;
+}
+
+.section h3{
+  margin-bottom:10px;
+}
+
+/* GAME GRID */
+.games{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px;
+}
+
+.card{
+  background:#1b2a44;
+  padding:18px;
+  border-radius:14px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.25s;
+  border:1px solid transparent;
+  font-weight:bold;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border:1px solid #22c55e;
+  background:#24395c;
+}
+
+/* ICON STYLE */
+.icon{
+  font-size:22px;
+  display:block;
+  margin-bottom:8px;
+}
+
+/* CS */
+.cs{
+  margin:25px 15px;
+  padding:20px;
+  background:#111a2e;
+  border-radius:12px;
+  text-align:center;
+}
+
+button{
+  margin-top:10px;
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  background:#22c55e;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#16a34a;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>⚡ Top Up Store</h1>
+  <p>Diamond & UC Murah • Cepat • Simulasi UI Pro</p>
+</div>
+
+<!-- PROMO -->
+<div class="promo" id="promo">
+🔥 Bonus Top Up Hari Ini + Cashback Event
+</div>
+
+<!-- GAME -->
+<div class="card" onclick="location.href='mlbb.html'">
+    <img src="mlbb.jpg" width="50">
+    <p>Mobile Legends</p>
+  </div>
+  
+  <div class="card" onclick="location.href='ff.html'">
+    <img src="ff.jpg" width="50">
+    <p>Free Fire</p>
+  </div>
+  
+  <div class="card" onclick="location.href='pubg.html'">
+    <img src="pubg.jpg" width="50">
+    <p>PUBG Mobile</p>
+  </div>
+
+<!-- CS -->
+<div class="cs">
+  <h3>📞 Customer Support</h3>
+  <p>Butuh bantuan? Admin siap bantu 24/7 (simulasi)</p>
+  <button onclick="alert('Simulasi chat admin')">Chat Admin</button>
+</div>
+
+<script>
+
+/* PROMO ROTATE */
+const promos = [
+  "🔥 Bonus Top Up Hari Ini + Cashback Event",
+  "⚡ Proses Cepat 1-3 Menit",
+  "🎮 Harga Stabil & Aman (Simulasi)"
+];
+
+let i = 0;
+
+setInterval(()=>{
+  i = (i+1)%promos.length;
+  document.getElementById("promo").innerText = promos[i];
+},3000);
+
+/* NAV */
+function go(page){
+  location.href = page;
+}
+
+</script>
+
+</body>
+</html>

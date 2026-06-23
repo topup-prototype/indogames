@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUBG UC Top Up</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+}
+
+/* HEADER */
+header{
+  padding:20px;
+  text-align:center;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+header h2{
+  margin:0;
+}
+
+header p{
+  margin-top:5px;
+  font-size:13px;
+  color:#94a3b8;
+}
+
+/* LAYOUT */
+.container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  max-width:1000px;
+  margin:auto;
+  padding:15px;
+}
+
+.box, .summary{
+  background:#111a2e;
+  padding:15px;
+  border-radius:12px;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+  background:#1b2a44;
+  color:white;
+  outline:none;
+}
+
+/* ITEMS */
+.items{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+
+.item{
+  background:#1b2a44;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.2s;
+  border:1px solid transparent;
+}
+
+.item:hover{
+  transform:translateY(-3px);
+  border:1px solid #60a5fa;
+}
+
+.item.active{
+  border:2px solid #60a5fa;
+  background:#24395c;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#60a5fa;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#3b82f6;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .container{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h2>🎯 PUBG Mobile UC</h2>
+  <p>Top Up UC Cepat & Aman (UI Pro)</p>
+</header>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="box">
+
+    <h3>🆔 Player ID</h3>
+    <input id="id" placeholder="Masukkan ID PUBG">
+
+    <h3>💎 Pilih UC</h3>
+
+    <div class="items">
+
+      <div class="item" onclick="select(this,'30 UC',7000)">30 UC<br>Rp7.000</div>
+      <div class="item" onclick="select(this,'60 UC',14000)">60 UC<br>Rp14.000</div>
+      <div class="item" onclick="select(this,'120 UC',28000)">120 UC<br>Rp28.000</div>
+      <div class="item" onclick="select(this,'180 UC',42000)">180 UC<br>Rp42.000</div>
+      <div class="item" onclick="select(this,'325 UC',70000)">325 UC<br>Rp70.000</div>
+      <div class="item" onclick="select(this,'385 UC',84000)">385 UC<br>Rp84.000</div>
+      <div class="item" onclick="select(this,'660 UC',140000)">660 UC<br>Rp140.000</div>
+      <div class="item" onclick="select(this,'985 UC',210000)">985 UC<br>Rp210.000</div>
+      <div class="item" onclick="select(this,'1800 UC',350000)">1800 UC<br>Rp350.000</div>
+      <div class="item" onclick="select(this,'2220 UC',420000)">2220 UC<br>Rp420.000</div>
+      <div class="item" onclick="select(this,'3850 UC',700000)">3850 UC<br>Rp700.000</div>
+      <div class="item" onclick="select(this,'4445 UC',840000)">4445 UC<br>Rp840.000</div>
+      <div class="item" onclick="select(this,'8100 UC',1400000)">8100 UC<br>Rp1.400.000</div>
+
+    </div>
+
+    <h3>💳 Metode Pembayaran</h3>
+
+    <div class="items" id="payment">
+
+      <div class="item" onclick="selectPay(this,'QRIS')">📱 QRIS</div>
+      <div class="item" onclick="selectPay(this,'DANA')">💙 DANA</div>
+      <div class="item" onclick="selectPay(this,'OVO')">💜 OVO</div>
+      <div class="item" onclick="selectPay(this,'GOPAY')">💚 Gopay</div>
+      <div class="item" onclick="selectPay(this,'BANK')">🏦 Bank</div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="summary" id="summary">
+
+Game: PUBG Mobile<br>
+ID: -<br>
+Item: -<br>
+Payment: -<br>
+Total: Rp0
+
+<button onclick="checkout()">Checkout</button>
+
+  </div>
+
+</div>
+
+<script>
+
+let item = "";
+let price = 0;
+let paymentMethod = "";
+
+function select(el,name,prc){
+
+  item = name;
+  price = prc;
+
+  document.querySelectorAll(".item")
+    .forEach(e => e.classList.remove("active"));
+
+  el.classList.add("active");
+
+  update();
+}
+
+function selectPay(el,method){
+
+  paymentMethod = method;
+
+  document.querySelectorAll("#payment .item")
+    .forEach(e => e.classList.remove("active"));
+
+  el.classList.add("active");
+
+  update();
+}
+
+document.getElementById("id").addEventListener("input",update);
+
+function update(){
+  const id = document.getElementById("id").value || "-";
+
+  document.getElementById("summary").innerHTML =
+`Game: PUBG Mobile<br>
+ID: ${id}<br>
+Item: ${item || "-"}<br>
+Payment: ${paymentMethod || "-"}<br>
+Total: Rp${price.toLocaleString()}
+
+<button onclick="checkout()">Checkout</button>`;
+}
+
+function checkout(){
+  const id = document.getElementById("id").value;
+
+  if(!id || !item || !paymentMethod){
+    alert("Lengkapi data, item, dan payment!");
+    return;
+  }
+
+  localStorage.setItem("order",JSON.stringify({
+    game:"PUBG Mobile",
+    id,
+    item,
+    price,
+    payment: paymentMethod
+  }));
+
+  location.href="success.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLBB Top Up</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+}
+
+/* HEADER */
+header{
+  padding:20px;
+  text-align:center;
+  background:linear-gradient(135deg,#111a2e,#1b2a44);
+}
+
+/* LAYOUT */
+.container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  max-width:1000px;
+  margin:auto;
+  padding:15px;
+}
+
+.box, .summary{
+  background:#111a2e;
+  padding:15px;
+  border-radius:12px;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+  background:#1b2a44;
+  color:white;
+  outline:none;
+}
+
+/* ITEMS */
+.items{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+
+.item{
+  background:#1b2a44;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.2s;
+  border:1px solid transparent;
+}
+
+.item:hover{
+  transform:translateY(-3px);
+  border:1px solid #22c55e;
+}
+
+.item.active{
+  border:2px solid #22c55e;
+  background:#24395c;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#22c55e;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#16a34a;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .container{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h2>🔥 Mobile Legends Top Up</h2>
+  <p>UI Pro Store Simulation</p>
+</header>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="box">
+
+    <h3>🆔 Player ID</h3>
+    <input id="id" placeholder="Masukkan ID MLBB">
+
+    <h3>💎 Pilih Diamond</h3>
+
+    <div class="items">
+
+      <div class="item" onclick="select(this,'5 Diamond',1171)">5 💎<br>Rp1.171</div>
+      <div class="item" onclick="select(this,'12 Diamond 11+1',3323)">12 💎<br>Rp3.323</div>
+      <div class="item" onclick="select(this,'28 Diamond 25+3',7300)">28 💎<br>Rp7.300</div>
+      <div class="item" onclick="select(this,'59 Diamond 53+6',15200)">59 💎<br>Rp15.200</div>
+      <div class="item" onclick="select(this,'85 Diamond 77+8',21800)">85 💎<br>Rp21.800</div>
+      <div class="item" onclick="select(this,'170 Diamond 154+16',43700)">170 💎<br>Rp43.700</div>
+      <div class="item" onclick="select(this,'257 Diamond 230+27',65800)">257 💎<br>Rp65.800</div>
+      <div class="item" onclick="select(this,'344 Diamond 308+36',87600)">344 💎<br>Rp87.600</div>
+      <div class="item" onclick="select(this,'429 Diamond 385+44',109300)">429 💎<br>Rp109.300</div>
+      <div class="item" onclick="select(this,'514 Diamond 460+54',131000)">514 💎<br>Rp131.000</div>
+      <div class="item" onclick="select(this,'600 Diamond 537+63',152800)">600 💎<br>Rp152.800</div>
+      <div class="item" onclick="select(this,'706 Diamond 633+73',175500)">706 💎<br>Rp175.500</div>
+      <div class="item" onclick="select(this,'792 Diamond 709+83',197300)">792 💎<br>Rp197.300</div>
+      <div class="item" onclick="select(this,'875 Diamond 774+101',218500)">875 💎<br>Rp218.500</div>
+      <div class="item" onclick="select(this,'963 Diamond 853+110',240200)">963 💎<br>Rp240.200</div>
+      <div class="item" onclick="select(this,'1058 Diamond 936+122',262000)">1058 💎<br>Rp262.000</div>
+      <div class="item" onclick="select(this,'1454 Diamond',362500)">1454 💎<br>Rp362.500</div>
+      <div class="item" onclick="select(this,'2195 Diamond',545000)">2195 💎<br>Rp545.000</div>
+      <div class="item" onclick="select(this,'2963 Diamond',730000)">2963 💎<br>Rp730.000</div>
+      <div class="item" onclick="select(this,'4830 Diamond',1140000)">4830 💎<br>Rp1.140.000</div>
+
+    </div>
+
+    <h3>💳 Metode Pembayaran</h3>
+
+    <div class="items" id="payment">
+
+      <div class="item" onclick="selectPay(this,'QRIS')">📱 QRIS</div>
+      <div class="item" onclick="selectPay(this,'DANA')">💙 DANA</div>
+      <div class="item" onclick="selectPay(this,'OVO')">💜 OVO</div>
+      <div class="item" onclick="selectPay(this,'GOPAY')">💚 Gopay</div>
+      <div class="item" onclick="selectPay(this,'BANK')">🏦 Bank</div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="summary" id="summary">
+
+Game: Mobile Legends<br>
+ID: -<br>
+Item: -<br>
+Payment: -<br>
+Total: Rp0
+
+<button onclick="checkout()">Checkout</button>
+
+  </div>
+
+</div>
+
+<script>
+
+let item = "";
+let price = 0;
+let paymentMethod = "";
+
+function select(el,name,prc){
+
+  item = name;
+  price = prc;
+
+  document.querySelectorAll(".item")
+    .forEach(e => e.classList.remove("active"));
+
+  el.classList.add("active");
+
+  update();
+}
+
+function selectPay(el,method){
+
+  paymentMethod = method;
+
+  document.querySelectorAll("#payment .item")
+    .forEach(e => e.classList.remove("active"));
+
+  el.classList.add("active");
+
+  update();
+}
+
+document.getElementById("id").addEventListener("input",update);
+
+function update(){
+  const id = document.getElementById("id").value || "-";
+
+  document.getElementById("summary").innerHTML =
+`Game: Mobile Legends<br>
+ID: ${id}<br>
+Item: ${item || "-"}<br>
+Payment: ${paymentMethod || "-"}<br>
+Total: Rp${price.toLocaleString()}
+
+<button onclick="checkout()">Checkout</button>`;
+}
+
+function checkout(){
+  const id = document.getElementById("id").value;
+
+  if(!id || !item || !paymentMethod){
+    alert("Lengkapi data, item, dan payment!");
+    return;
+  }
+
+  localStorage.setItem("order",JSON.stringify({
+    game:"Mobile Legends",
+    id,
+    item,
+    price,
+    payment: paymentMethod
+  }));
+
+  location.href="success.html";
+}
+
+</script>
+
+</body>
+</html>

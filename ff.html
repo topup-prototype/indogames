@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fire Top Up</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+}
+
+/* HEADER */
+header{
+  padding:20px;
+  text-align:center;
+  background:linear-gradient(135deg,#1a1a2e,#2c2c54);
+}
+
+header h2{
+  margin:0;
+}
+
+header p{
+  margin:5px 0 0;
+  font-size:13px;
+  color:#94a3b8;
+}
+
+/* LAYOUT */
+.container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  max-width:1000px;
+  margin:auto;
+  padding:15px;
+}
+
+.box, .summary{
+  background:#111a2e;
+  padding:15px;
+  border-radius:12px;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+  background:#1b2a44;
+  color:white;
+  outline:none;
+}
+
+/* ITEMS */
+.items{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+
+.item{
+  background:#1b2a44;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.2s;
+  border:1px solid transparent;
+}
+
+.item:hover{
+  transform:translateY(-3px);
+  border:1px solid #f97316;
+}
+
+.item.active{
+  border:2px solid #f97316;
+  background:#24395c;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#f97316;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ea580c;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .container{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h2>🔥 Free Fire Top Up</h2>
+  <p>Diamond Cepat & Aman (UI Pro)</p>
+</header>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="box">
+
+    <h3>🆔 Player ID</h3>
+    <input id="id" placeholder="Masukkan ID Free Fire">
+
+    <h3>💎 Pilih Diamond</h3>
+
+    <div class="items">
+
+        <div class="item" onclick="select(this,'5 Diamond',901)">5 💎<br>Rp901</div>
+        <div class="item" onclick="select(this,'20 Diamond',3603)">20 💎<br>Rp3.603</div>
+        <div class="item" onclick="select(this,'50 Diamond',7207)">50 💎<br>Rp7.207</div>
+        <div class="item" onclick="select(this,'70 Diamond',10810)">70 💎<br>Rp10.810</div>
+      
+        <div class="item" onclick="select(this,'100 Diamond',14500)">100 💎<br>Rp14.500</div>
+        <div class="item" onclick="select(this,'140 Diamond',18018)">140 💎<br>Rp18.018</div>
+        <div class="item" onclick="select(this,'210 Diamond',27000)">210 💎<br>Rp27.000</div>
+      
+        <div class="item" onclick="select(this,'355 Diamond',45045)">355 💎<br>Rp45.045</div>
+        <div class="item" onclick="select(this,'420 Diamond',52000)">420 💎<br>Rp52.000</div>
+      
+        <div class="item" onclick="select(this,'500 Diamond',61000)">500 💎<br>Rp61.000</div>
+        <div class="item" onclick="select(this,'720 Diamond',90090)">720 💎<br>Rp90.090</div>
+      
+        <div class="item" onclick="select(this,'1000 Diamond',125000)">1000 💎<br>Rp125.000</div>
+      
+        <div class="item" onclick="select(this,'1450 Diamond',180180)">1450 💎<br>Rp180.180</div>
+        <div class="item" onclick="select(this,'2180 Diamond',270270)">2180 💎<br>Rp270.270</div>
+      
+        <div class="item" onclick="select(this,'3640 Diamond',450450)">3640 💎<br>Rp450.450</div>
+      
+      </div>
+
+    <h3>💳 Metode Pembayaran</h3>
+
+    <div class="items" id="payment">
+
+      <div class="item" onclick="selectPay(this,'QRIS')">📱 QRIS</div>
+      <div class="item" onclick="selectPay(this,'DANA')">💙 DANA</div>
+      <div class="item" onclick="selectPay(this,'OVO')">💜 OVO</div>
+      <div class="item" onclick="selectPay(this,'GOPAY')">💚 Gopay</div>
+      <div class="item" onclick="selectPay(this,'BANK')">🏦 Bank</div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="summary" id="summary">
+
+Game: Free Fire<br>
+ID: -<br>
+Item: -<br>
+Payment: -<br>
+Total: Rp0
+
+<button onclick="checkout()">Checkout</button>
+
+  </div>
+
+</div>
+
+<script>
+
+let item = "";
+let price = 0;
+let paymentMethod = "";
+
+function select(el,name,prc){
+
+  item = name;
+  price = prc;
+
+  document.querySelectorAll(".item")
+    .forEach(e => e.classList.remove("active"));
+
+  el.classList.add("active");
+
+  update();
+}
+
+function selectPay(el,method){
+
+  paymentMethod = method;
+
+  document.querySelectorAll("#payment .item")
+    .forEach(e => e.classList.remove("active"));
+
+  el.classList.add("active");
+
+  update();
+}
+
+document.getElementById("id").addEventListener("input",update);
+
+function update(){
+  const id = document.getElementById("id").value || "-";
+
+  document.getElementById("summary").innerHTML =
+`Game: Free Fire<br>
+ID: ${id}<br>
+Item: ${item || "-"}<br>
+Payment: ${paymentMethod || "-"}<br>
+Total: Rp${price.toLocaleString()}
+
+<button onclick="checkout()">Checkout</button>`;
+}
+
+function checkout(){
+  const id = document.getElementById("id").value;
+
+  if(!id || !item || !paymentMethod){
+    alert("Lengkapi data, item, dan payment!");
+    return;
+  }
+
+  localStorage.setItem("order",JSON.stringify({
+    game:"Free Fire",
+    id,
+    item,
+    price,
+    payment: paymentMethod
+  }));
+
+  location.href="success.html";
+}
+
+</script>
+
+</body>
+</html>
